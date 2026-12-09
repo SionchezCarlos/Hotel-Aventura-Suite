@@ -1,0 +1,30 @@
+#!/bin/sh
+# Pre-commit hook to run linters before committing
+# To install: cp .husky/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+echo "🔍 Running pre-commit checks..."
+
+# Check if npm is available
+if ! command -v npm &> /dev/null; then
+    echo "⚠️  npm not found. Skipping linters."
+    exit 0
+fi
+
+# Run ESLint
+echo "🔎 Checking JavaScript..."
+npm run lint -- --fix 2>/dev/null
+if [ $? -ne 0 ]; then
+    echo "❌ JavaScript linting failed"
+    exit 1
+fi
+
+# Run Stylelint
+echo "🎨 Checking CSS..."
+npm run lint:css -- --fix 2>/dev/null
+if [ $? -ne 0 ]; then
+    echo "❌ CSS linting failed"
+    exit 1
+fi
+
+echo "✅ All checks passed!"
+exit 0

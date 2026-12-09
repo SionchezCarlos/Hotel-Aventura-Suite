@@ -1,0 +1,43 @@
+# Hotel Aventura Suite - Root .htaccess
+# Redirect all traffic to /public folder for Apache-based environments
+# This is needed when the web server is configured to serve from project root
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # If the request is for a file or directory that exists
+    # and it's not in the /public folder, check if it exists there
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !^.*/\.
+    
+    # Rewrite to /public
+    RewriteRule ^(.*)$ public/$1 [L]
+    
+    # If the request is for index.html or the root
+    RewriteCond %{REQUEST_FILENAME} = public/index.html
+    RewriteRule ^(.*)$ public/ [L]
+</IfModule>
+
+# Allow access to public folder
+<Directory "public">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Directory>
+
+# Deny access to hidden files and folders
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
