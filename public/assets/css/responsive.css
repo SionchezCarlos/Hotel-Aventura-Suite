@@ -2652,8 +2652,8 @@ Viewport Sizes
 
   .google-map-container
   {
-    height: 55vh;
-    min-height: 18rem;
+    height: clamp(16rem, 55vh, 28rem);
+    height: clamp(16rem, 55svh, 28rem);
   }
 
   .contactform input,
