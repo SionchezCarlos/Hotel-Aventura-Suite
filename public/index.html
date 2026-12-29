@@ -51,7 +51,6 @@
 
 	<!-- Preconnect to external resources -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="dns-prefetch" href="https://maps.googleapis.com">
 
 	<!-- JSON-LD Structured Data -->
 	<script type="application/ld+json">
@@ -325,7 +324,14 @@
 <div class="cd-half-block left-side">
 <div id="google-map" class="google-map">
 <div class="map-container">
-<div id="googleMaps" class="google-map-container"></div>
+<iframe
+	class="google-map-container"
+	src="https://maps.google.com/maps?q=10.741826,-68.3216997&amp;z=15&amp;output=embed"
+	title="Ubicación de Hotel Aventura Suite"
+	loading="lazy"
+	referrerpolicy="no-referrer-when-downgrade"
+	allowfullscreen>
+</iframe>
 </div>
 </div>
 </div>
@@ -405,10 +411,6 @@
 <script type="text/javascript" src="assets/js/modernizr-2.8.3.min.js"></script>
 <!-- Incluimos jquery.min.js plugin -->
 <script type="text/javascript" src="assets/js/jquery-2.1.3.min.js"></script>
-<!-- Script para Google Maps. -->
-<script type="text/javascript" src="http://maps.google.com/maps/api/js?key=AIzaSyDGlWLWJZHZe_ZK5ouA4CPtWXnkaOe-GOY&callback=initMap"></script>
-<!-- Gmap3.js para mapas estaticos. -->
-<script type="text/javascript" src="assets/js/gmap3.js"></script>
 <script type="text/javascript" src="assets/js/plugins.js"></script>
 <script type="text/javascript" src="assets/js/snap.svg-min.js"></script>
 <script type="text/javascript" src="assets/js/main.js"></script>
@@ -430,40 +432,6 @@ return false;
 });
 });
 
-function isMobile() {
-return ('ontouchstart' in document.documentElement);
-}
-
-function init_gmap() {
-if ( typeof google == 'undefined' ) return;
-var options = {
-center: [10.741826,-68.3216997], /*Coordenadas.*/
-zoom: 15,
-mapTypeControl: true,
-mapTypeControlOptions: {
-style: google.maps.MapTypeControlStyle.DROPDOWN_MENU
-},
-navigationControl: true,
-scrollwheel: false,
-streetViewControl: true
-}
-
-if (isMobile()) {
-options.draggable = false;
-}
-
-$('#googleMaps').gmap3({
-map: {
-options: options
-},
-marker: {
-latLng: [10.741826,-68.3216997], /*Coordenadas.*/
-options: { icon: 'assets/images/indicador.png' } /*Indicador.*/
-}
-});
-}
-
-init_gmap();
 /*////////// Retina - Fin. //////////*/
 </script>
 
